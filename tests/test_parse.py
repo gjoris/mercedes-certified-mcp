@@ -90,3 +90,19 @@ def test_dealer_from_detail():
     )
     assert new["import_id"] is None and new["street"] == "Straat 1" and new["city"] == "Berlaar"
     assert parse.dealer_from_detail({}, ds) is None
+
+
+def test_flags_from_option_codes():
+    # codes win even when the text is unfamiliar (other language, dealer wording)
+    f = parse.option_flags(["(583) Pompe à chaleur", "(550) Anhängevorrichtung", "(P47) Parking Package"])
+    assert f["heat_pump"] and f["heat_pump_source"] == "code"
+    assert f["tow_hitch"] and f["tow_hitch_source"] == "code"
+    assert f["camera_360"] and f["camera_360_source"] == "code"
+    assert f["camera_360_evidence"] == ["(P47) Parking Package"]
+
+
+def test_flags_text_fallback_and_absent():
+    f = parse.option_flags(["(XYZ) Warmtepomp", "(P54) GUARD 360° vehicle protection", "(810) Burmester 3D surround sound"])
+    assert f["heat_pump"] and f["heat_pump_source"] == "text"
+    assert f["camera_360"] is False and f["camera_360_source"] is None
+    assert f["tow_hitch"] is False and f["tow_hitch_evidence"] == []
