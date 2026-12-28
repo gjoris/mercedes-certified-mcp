@@ -86,7 +86,7 @@ Any other MCP client: run `uv run --directory /path/to/mercedes-certified-mcp me
 ## Development
 
 ```bash
-uv run pytest                      # offline parser tests on saved fixtures
+uv run pytest                      # offline unit + BDD tests, enforces 100% line and branch coverage
 uv run python scripts/smoke_stdio.py   # live demo over stdio: EVs near Berlaar (hits the site)
 uv run python scripts/live_check.py    # live invariants over stdio (hits the site)
 ```
