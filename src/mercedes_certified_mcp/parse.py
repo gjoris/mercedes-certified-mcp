@@ -29,8 +29,7 @@ def _int(s: str | None) -> int | None:
     m = NUM_RE.search(s.replace("\xa0", " "))
     if not m:
         return None
-    digits = re.sub(r"\D", "", m.group(0))
-    return int(digits) if digits else None
+    return int(re.sub(r"\D", "", m.group(0)))
 
 
 def norm(s: str) -> str:

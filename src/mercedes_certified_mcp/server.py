@@ -51,11 +51,7 @@ server = MCPServer(
 async def _dealers() -> list[dict[str, Any]]:
     raw = await fetcher.get_text(DEALERS_PATH)
     dealers = parse.parse_dealers(raw)
-    for d in dealers:
-        loc = geo.lookup(d["postcode"])
-        d["lat"], d["lon"] = (loc[1], loc[2]) if loc else (None, None)
-        d["coords_source"] = "postcode centroid (GeoNames)" if loc else None
-    return dealers
+    return [_with_coords(d) for d in dealers]
 
 
 def _with_coords(d: dict[str, Any]) -> dict[str, Any]:
@@ -246,7 +242,7 @@ async def get_car(car: str) -> dict[str, Any]:
     try:
         page = await fetcher.get_text(f"/mercedes-benz/x/x/occ{car_id}", {"language": "nl-BE", "conpag": "p000533"})
     except FetchError as e:
-        if "not found" in str(e):
+        if e.status == 404:
             raise ValueError(f"car {car_id} not found: probably sold or withdrawn from the site") from None
         raise
     return parse.parse_detail(page, car_id)
