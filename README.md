@@ -21,7 +21,7 @@ Fuel values: `elektrisch`, `benzine`, `diesel`, `hybride benzine`, `hybride dies
 Requires [uv](https://docs.astral.sh/uv/) and Python ≥ 3.12.
 
 ```bash
-git clone https://github.com/<you>/mercedes-certified-mcp
+git clone https://github.com/gjoris/mercedes-certified-mcp
 cd mercedes-certified-mcp
 uv sync
 claude mcp add --scope user mercedes-certified -- uv run --directory "$PWD" --quiet mercedes-certified-mcp
