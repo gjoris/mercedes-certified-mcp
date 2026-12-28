@@ -82,8 +82,15 @@ Any other MCP client: run `uv run --directory /path/to/mercedes-certified-mcp me
 
 ```bash
 uv run pytest                      # offline parser tests on saved fixtures
-uv run python scripts/smoke_stdio.py   # live test over stdio (hits the site)
+uv run python scripts/smoke_stdio.py   # live demo over stdio: EVs near Berlaar (hits the site)
+uv run python scripts/live_check.py    # live invariants over stdio (hits the site)
 ```
+
+The `live-check` workflow runs `scripts/live_check.py` every Monday and on manual dispatch.
+It checks invariants rather than fixed data (cars found, parsed cards match the site's
+own counter, every car has a dealer, a detail page has price/options/dealer), so a failed
+run means the site changed. GitHub disables scheduled workflows after 60 days without
+repository activity; re-enable it in the Actions tab if that happens.
 
 ## Licence and data
 
