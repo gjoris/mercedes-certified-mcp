@@ -1,0 +1,604 @@
+{
+ "dealers": [
+  {
+   "importID": "14721",
+   "vafcode": "1472",
+   "bedrijfsnaam": "BYmyCAR Brussels",
+   "straat_huisnummer": "Leuvensesteenweg 1150",
+   "postcode": "1200",
+   "plaats": "BRUSSEL",
+   "telefoon": "+32 2 886 03 91",
+   "website": "bymycarbrussels.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14901",
+   "vafcode": "1490",
+   "bedrijfsnaam": "Certified by CarAvenue Alleur",
+   "straat_huisnummer": "Rue des Bloquettes 12",
+   "postcode": "4432",
+   "plaats": "LIEGE (Alleur)",
+   "telefoon": "+32 4 263 38 75",
+   "website": "caravenue.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12381",
+   "vafcode": "1238",
+   "bedrijfsnaam": "Certified by CarAvenue Arlon",
+   "straat_huisnummer": "Route de Longwy 594",
+   "postcode": "6700",
+   "plaats": "Arlon",
+   "telefoon": "+32 63 22 05 90",
+   "website": "caravenue.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10351",
+   "vafcode": "1035",
+   "bedrijfsnaam": "Certified by Caravenue Beyne Heusay",
+   "straat_huisnummer": "Grand'route 111",
+   "postcode": "4610",
+   "plaats": "BEYNE-HEUSAY",
+   "telefoon": "+32 4 361 66 66",
+   "website": "caravenue.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14861",
+   "vafcode": "1486",
+   "bedrijfsnaam": "Certified by CarAvenue Eupen",
+   "straat_huisnummer": "Gewerbestrasse 4",
+   "postcode": "4700",
+   "plaats": "EUPEN",
+   "telefoon": "+32 87 56 01 50",
+   "website": "caravenue.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12781",
+   "vafcode": "1278",
+   "bedrijfsnaam": "Certified by CarAvenue Namur",
+   "straat_huisnummer": "Rue des Reines Marguerites 9",
+   "postcode": "5100",
+   "plaats": "NANINNE",
+   "telefoon": "+32 81 21 27 11",
+   "website": "caravenue.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12681",
+   "vafcode": "1268",
+   "bedrijfsnaam": "Claes en Zonen Sint-Truiden",
+   "straat_huisnummer": "Poort Sint-Truiden Industrielaan 3310",
+   "postcode": "3800",
+   "plaats": "SINT-TRUIDEN",
+   "telefoon": "+32 11 69 76 52",
+   "website": "claesenzonen.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12701",
+   "vafcode": "1270",
+   "bedrijfsnaam": "Claes en Zonen Tongeren",
+   "straat_huisnummer": "Maastrichtersteenweg 449",
+   "postcode": "3700",
+   "plaats": "TONGEREN",
+   "telefoon": "+32 12 26 08 00",
+   "website": "claesenzonen.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14361",
+   "vafcode": "1436",
+   "bedrijfsnaam": "Clohse Auto",
+   "straat_huisnummer": "Rue de Malmedy 88",
+   "postcode": "4780",
+   "plaats": "SAINT-VITH",
+   "telefoon": "+32 80 22 86 91",
+   "website": "clohseetoile.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12851",
+   "vafcode": "1285",
+   "bedrijfsnaam": "Fiers",
+   "straat_huisnummer": "Ninoofsesteenweg 557 A",
+   "postcode": "9600",
+   "plaats": "RONSE",
+   "telefoon": "+32 55 21 33 26",
+   "website": "fiers.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "13921",
+   "vafcode": "1392",
+   "bedrijfsnaam": "Garage Brancart",
+   "straat_huisnummer": "Rue de Mons 129",
+   "postcode": "7380",
+   "plaats": "QUIEVRAIN",
+   "telefoon": "+32 65 45 74 83",
+   "website": "brancart.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "11127",
+   "vafcode": "1112",
+   "bedrijfsnaam": "Garage Havelange Assesse",
+   "straat_huisnummer": "Zoning de la Fagne Rue Bois Monjoie 2",
+   "postcode": "5330",
+   "plaats": "ASSESSE",
+   "telefoon": "+32 83 67 77 78",
+   "website": "havelange.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "11488",
+   "vafcode": "1148",
+   "bedrijfsnaam": "Garage Havelange Dinant",
+   "straat_huisnummer": "Avenue Père Pire 57",
+   "postcode": "5500",
+   "plaats": "DINANT",
+   "telefoon": "+32 82 21 38 80",
+   "website": "havelange.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10991",
+   "vafcode": "1099",
+   "bedrijfsnaam": "Garage Rogiers",
+   "straat_huisnummer": "Kwatrechtsteenweg 109A",
+   "postcode": "9230",
+   "plaats": "WETTEREN",
+   "telefoon": "+32 9 369 42 14",
+   "website": "rogiers.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12061",
+   "vafcode": "1206",
+   "bedrijfsnaam": "Garage Schelkens",
+   "straat_huisnummer": "Koningin Astridlaan 7",
+   "postcode": "2830",
+   "plaats": "WILLEBROEK",
+   "telefoon": "+32 3 886 35 30",
+   "website": "schelkens.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "15241",
+   "vafcode": "1524",
+   "bedrijfsnaam": "Ghistelinck Mouscron (MB Certified)",
+   "straat_huisnummer": "Boulevard des Alliés 286",
+   "postcode": "7700",
+   "plaats": "MOUSCRON",
+   "telefoon": "+32 56 13 03 11",
+   "website": "ghistelinck.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "13071",
+   "vafcode": "1307",
+   "bedrijfsnaam": "Ghistelinck Nazareth - De Pinte",
+   "straat_huisnummer": "Begoniastraat 16",
+   "postcode": "9810",
+   "plaats": "Nazareth-De Pinte",
+   "telefoon": "+3292428500",
+   "website": "ghistelinck.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "13701",
+   "vafcode": "1370",
+   "bedrijfsnaam": "Ghistelinck Waregem",
+   "straat_huisnummer": "Rooseveltlaan 165",
+   "postcode": "8790",
+   "plaats": "WAREGEM",
+   "telefoon": "+32 56 62 08 10",
+   "website": "ghistelinck.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14441",
+   "vafcode": "1444",
+   "bedrijfsnaam": "GMS Leuven",
+   "straat_huisnummer": "Neringenweg 46",
+   "postcode": "3001",
+   "plaats": "HEVERLEE",
+   "telefoon": "+32 16 85 79 00",
+   "website": "gms.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10461",
+   "vafcode": "1046",
+   "bedrijfsnaam": "GMS Tienen",
+   "straat_huisnummer": "Esperantolaan 16",
+   "postcode": "3300",
+   "plaats": "TIENEN",
+   "telefoon": "+32 16 78 15 50",
+   "website": "gms.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10831",
+   "vafcode": "1083",
+   "bedrijfsnaam": "Godefroy",
+   "straat_huisnummer": "Bergensesteenweg 413",
+   "postcode": "1500",
+   "plaats": "HALLE",
+   "telefoon": "+32 2 356 60 45",
+   "website": "godefroy.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "13011",
+   "vafcode": "1301",
+   "bedrijfsnaam": "Groep JAM",
+   "straat_huisnummer": "Voogdijstraat 25",
+   "postcode": "3500",
+   "plaats": "HASSELT",
+   "telefoon": "+32 11 27 90 00",
+   "website": "groepjam.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "13021",
+   "vafcode": "1302",
+   "bedrijfsnaam": "Groep JAM",
+   "straat_huisnummer": "Lodewijk de Raetstraat 28",
+   "postcode": "3920",
+   "plaats": "LOMMEL",
+   "telefoon": "+32 11 80 58 00",
+   "website": "groepjam.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14391",
+   "vafcode": "1439",
+   "bedrijfsnaam": "Groep JAM",
+   "straat_huisnummer": "Boslaan 57",
+   "postcode": "3650",
+   "plaats": "DILSEN-STOKKEM",
+   "telefoon": "+32 89 51 84 30",
+   "website": "groepjam.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14771",
+   "vafcode": "1477",
+   "bedrijfsnaam": "Groep JAM",
+   "straat_huisnummer": "Bruglaan 55",
+   "postcode": "3960",
+   "plaats": "BREE",
+   "telefoon": "+32 89 69 04 50",
+   "website": "groepjam.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14981",
+   "vafcode": "1498",
+   "bedrijfsnaam": "Hedin Automotive Kontich",
+   "straat_huisnummer": "Antwerpsesteenweg 140",
+   "postcode": "2550",
+   "plaats": "Kontich",
+   "telefoon": "+32472661450",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14991",
+   "vafcode": "1499",
+   "bedrijfsnaam": "Hedin Automotive Lier",
+   "straat_huisnummer": "Mallekotstraat 62a",
+   "postcode": "2500",
+   "plaats": "Lier",
+   "telefoon": "+32479726830",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "15001",
+   "vafcode": "1500",
+   "bedrijfsnaam": "Hedin Automotive Lokeren",
+   "straat_huisnummer": "Oeverstraat 5",
+   "postcode": "9160",
+   "plaats": "Lokeren",
+   "telefoon": "+32477179392",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "15271",
+   "vafcode": "1527",
+   "bedrijfsnaam": "Hedin Automotive Maldegem",
+   "straat_huisnummer": "Aalterbaan 203",
+   "postcode": "9990",
+   "plaats": "Maldegem",
+   "telefoon": "+32494151168",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14911",
+   "vafcode": "1491",
+   "bedrijfsnaam": "Hedin Automotive Sint-Niklaas",
+   "straat_huisnummer": "Industriepark-Noord 2",
+   "postcode": "9100",
+   "plaats": "Sint-Niklaas",
+   "telefoon": "+32475807157",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "15201",
+   "vafcode": "1520",
+   "bedrijfsnaam": "Hedin Certified Aalst",
+   "straat_huisnummer": "Nachtegaalstraat 6",
+   "postcode": "9320",
+   "plaats": "AALST",
+   "telefoon": "+32 53 859595",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "15171",
+   "vafcode": "1517",
+   "bedrijfsnaam": "Hedin Certified Boortmeerbeek",
+   "straat_huisnummer": "Leuvensesteenweg 236",
+   "postcode": "3190",
+   "plaats": "BOORTMEERBEEK",
+   "telefoon": "+32 15 52 06 31",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "15211",
+   "vafcode": "1521",
+   "bedrijfsnaam": "Hedin Certified Gent",
+   "straat_huisnummer": "Afrikalaan 202",
+   "postcode": "9000",
+   "plaats": "GENT",
+   "telefoon": "+32 9 218 85 60",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "15191",
+   "vafcode": "1519",
+   "bedrijfsnaam": "Hedin Certified Kapellen",
+   "straat_huisnummer": "Essensteenweg 10",
+   "postcode": "2950",
+   "plaats": "KAPELLEN",
+   "telefoon": "+32 3 633 97 50",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14892",
+   "vafcode": "1489",
+   "bedrijfsnaam": "Hedin Certified Wilrijk",
+   "straat_huisnummer": "Boomsesteenweg 67",
+   "postcode": "2610",
+   "plaats": "ANTWERPEN (Wilrijk)",
+   "telefoon": "+32 3 540 64 00",
+   "website": "hedinautomotive.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10271",
+   "vafcode": "1027",
+   "bedrijfsnaam": "Henry",
+   "straat_huisnummer": "Allee Verte 29",
+   "postcode": "4600",
+   "plaats": "VISE",
+   "telefoon": "+32 4 379 44 01",
+   "website": "groupehenry.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "",
+   "vafcode": "1340",
+   "bedrijfsnaam": "Mannès",
+   "straat_huisnummer": "Chaussée de Wavre 2245A",
+   "postcode": "1160",
+   "plaats": "Auderghem",
+   "telefoon": "+32 26 58 21 41",
+   "website": ""
+  },
+  {
+   "importID": "13841",
+   "vafcode": "1384",
+   "bedrijfsnaam": "MONNIER Ath",
+   "straat_huisnummer": "Chaussée de Tournai 92-98",
+   "postcode": "7800",
+   "plaats": "ATH",
+   "telefoon": "+32 68 26 90 90",
+   "website": "monnier.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12961",
+   "vafcode": "1296",
+   "bedrijfsnaam": "MONNIER Eurostar 2000",
+   "straat_huisnummer": "Bergensesteenweg 801",
+   "postcode": "1600",
+   "plaats": "SINT-PIETERS-LEEUW",
+   "telefoon": "+32 2 363 10 47",
+   "website": "eurostar.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "13771",
+   "vafcode": "1377",
+   "bedrijfsnaam": "SAGA - Waterloo",
+   "straat_huisnummer": "Chaussée de Charleroi 20",
+   "postcode": "1420",
+   "plaats": "Braine-l'Alleud",
+   "telefoon": "+3223870960",
+   "website": "saga.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12811",
+   "vafcode": "1281",
+   "bedrijfsnaam": "SAGA Charleroi",
+   "straat_huisnummer": "Rue de Fleurus 81",
+   "postcode": "6240",
+   "plaats": "FARCIENNES",
+   "telefoon": "+32 71 28 11 11",
+   "website": "saga.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10211",
+   "vafcode": "1021",
+   "bedrijfsnaam": "SAGA Drogenbos",
+   "straat_huisnummer": "Grote Baan 340",
+   "postcode": "1620",
+   "plaats": "DROGENBOS",
+   "telefoon": "+32 2 558 16 00",
+   "website": "saga.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10671",
+   "vafcode": "1067",
+   "bedrijfsnaam": "SAGA Hannut",
+   "straat_huisnummer": "Rue de Tirlemont 84",
+   "postcode": "4280",
+   "plaats": "HANNUT",
+   "telefoon": "+32 19 51 15 74",
+   "website": "saga.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12651",
+   "vafcode": "1265",
+   "bedrijfsnaam": "SAGA Huy",
+   "straat_huisnummer": "Avenue de l'industrie 24",
+   "postcode": "4500",
+   "plaats": "HUY",
+   "telefoon": "+32 85 23 69 00",
+   "website": "centretoile.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "11901",
+   "vafcode": "1190",
+   "bedrijfsnaam": "SAGA Mons",
+   "straat_huisnummer": "Rue de la Poire d'Or 4",
+   "postcode": "7033",
+   "plaats": "MONS",
+   "telefoon": "+32 65 40 30 20",
+   "website": "saga.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14161",
+   "vafcode": "1416",
+   "bedrijfsnaam": "SAGA-Piret Nivelles",
+   "straat_huisnummer": "Rue Albert Einstein 5",
+   "postcode": "1400",
+   "plaats": "NIVELLES",
+   "telefoon": "+32 67 88 99 00",
+   "website": "saga.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12991",
+   "vafcode": "1299",
+   "bedrijfsnaam": "SAGA-Piret Tournai",
+   "straat_huisnummer": "Avenue de Maire 55",
+   "postcode": "7500",
+   "plaats": "TOURNAI",
+   "telefoon": "+32 69 23 57 71",
+   "website": "saga.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12951",
+   "vafcode": "1295",
+   "bedrijfsnaam": "SMC Mechelen",
+   "straat_huisnummer": "Brusselsesteenweg 359",
+   "postcode": "2800",
+   "plaats": "Mechelen",
+   "telefoon": "+32 15 40 11 11",
+   "website": "smcmechelen.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "13671",
+   "vafcode": "1367",
+   "bedrijfsnaam": "TAC nv (Truck en Auto Center)",
+   "straat_huisnummer": "Herentalsesteenweg 93",
+   "postcode": "2280",
+   "plaats": "GROBBENDONK",
+   "telefoon": "+32 14 21 21 51",
+   "website": "tacgrobbendonk.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10951",
+   "vafcode": "1095",
+   "bedrijfsnaam": "Van Mossel Brecht",
+   "straat_huisnummer": "D'Hoef 2",
+   "postcode": "2960",
+   "plaats": "BRECHT",
+   "telefoon": "+32 3 313 85 93",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10191",
+   "vafcode": "1019",
+   "bedrijfsnaam": "Van Mossel C.A.C.",
+   "straat_huisnummer": "Steenweg op Gierle 355",
+   "postcode": "2300",
+   "plaats": "TURNHOUT",
+   "telefoon": "+32 14 42 24 31",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14822",
+   "vafcode": "1482",
+   "bedrijfsnaam": "Van Mossel-Vereenooghe (Brugge)",
+   "straat_huisnummer": "Pathoekeweg 40",
+   "postcode": "8000",
+   "plaats": "BRUGGE",
+   "telefoon": "+32 50 14 02 00",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12461",
+   "vafcode": "1246",
+   "bedrijfsnaam": "Van Mossel-Vereenooghe (Ieper)",
+   "straat_huisnummer": "Zwaanhofweg 8",
+   "postcode": "8900",
+   "plaats": "IEPER",
+   "telefoon": "+32 57 21 70 80",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "13621",
+   "vafcode": "1362",
+   "bedrijfsnaam": "Van Mossel-Vereenooghe (Knokke)",
+   "straat_huisnummer": "Natiënlaan 167",
+   "postcode": "8300",
+   "plaats": "Knokke-Heist",
+   "telefoon": "+32 50 60 18 86",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "14831",
+   "vafcode": "1483",
+   "bedrijfsnaam": "Van Mossel-Vereenooghe (Oostende)",
+   "straat_huisnummer": "Marconistraat 1",
+   "postcode": "8400",
+   "plaats": "Oostende",
+   "telefoon": "+32 50 14 02 01",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10591",
+   "vafcode": "1059",
+   "bedrijfsnaam": "Van Mossel-Vereenooghe (Roeselare)",
+   "straat_huisnummer": "Hoge Barrierestraat 10",
+   "postcode": "8800",
+   "plaats": "ROESELARE",
+   "telefoon": "+32 51 26 50 10",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12711",
+   "vafcode": "1271",
+   "bedrijfsnaam": "Van Mossel-Vereenooghe (Tielt)",
+   "straat_huisnummer": "Szamotulystraat 19",
+   "postcode": "8700",
+   "plaats": "Tielt",
+   "telefoon": "+32 51 40 79 86",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "12901",
+   "vafcode": "1290",
+   "bedrijfsnaam": "Van Mossel-Vereenooghe (Torhout)",
+   "straat_huisnummer": "Bruggestraat 96",
+   "postcode": "8820",
+   "plaats": "TORHOUT",
+   "telefoon": "+32 50 21 74 02",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "10161",
+   "vafcode": "1016",
+   "bedrijfsnaam": "Van Mossel-Vereenooghe (Veurne)",
+   "straat_huisnummer": "Duvenkot 8",
+   "postcode": "8630",
+   "plaats": "Veurne",
+   "telefoon": "+32 58 28 01 80",
+   "website": "vanmossel.certified.cars.mercedes-benz.be"
+  },
+  {
+   "importID": "11001",
+   "vafcode": "1100",
+   "bedrijfsnaam": "VDH Aarschot",
+   "straat_huisnummer": "Leuvensesteenweg 171",
+   "postcode": "3200",
+   "plaats": "AARSCHOT",
+   "telefoon": "+32 16 56 65 78",
+   "website": "groepvdh.certified.cars.mercedes-benz.be"
+  }
+ ]
+}
