@@ -61,9 +61,10 @@ Any other MCP client: run `uv run --directory /path/to/mercedes-certified-mcp me
 
 - **HTML scraping**: CSS classes (`c-overview__item`, `c-table__row`, `c-options__item`,
   `#prijs_mbcc`, …) can change with any site redesign.
-- **Dealer matching** depends on the card label `Brand (City)` resembling the dealer record;
-  a new dealer with an unusual label shows up as `dealer: null` and is counted in
-  `unmatched_dealer_labels` (and is excluded from radius searches).
+- **Dealer matching** depends on the card label `Brand (City)` resembling the dealer record.
+  Labels that do not match are resolved from the dealer box of one of their detail pages
+  (max. 10 lookups per search, cached); only if that fails too does a car get
+  `dealer: null`, counted in `unmatched_dealer_labels` and excluded from radius searches.
 - **Distances** are postcode centroids, straight line — not driving distance; a dealer near a
   postcode border may be a few km off.
 - **Equipment flags** are keyword matches on option text (`Warmtepomp`, `Trekhaak`,
