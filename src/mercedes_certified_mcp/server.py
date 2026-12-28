@@ -23,6 +23,12 @@ FUEL_CODES = {
     "hd": "HD", "hybride diesel": "HD",
 }
 
+# Values of the site's own model filter (list page, `model-optie-*`), 2026-12-28.
+SITE_MODELS = [
+    "A-Klasse", "B-Klasse", "C-Klasse", "CLA", "CLE", "CLS", "E-Klasse", "EQA", "EQB", "EQC",
+    "EQE", "EQS", "EQT", "EQV", "G-Klasse", "GLA", "GLB", "GLC", "GLE", "GLS", "GT",
+    "S-Klasse", "SL", "T", "V",
+]
 MAX_FALLBACK_LABELS = 10  # detail-page lookups per search for unknown dealer labels
 
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
@@ -87,11 +93,27 @@ async def _resolve_labels(cars: list[dict[str, Any]], dealers: list[dict[str, An
     return resolved
 
 
-async def _catalogue(fuel_code: str | None) -> tuple[list[dict[str, Any]], int | None]:
-    """All cards of the (fuel-filtered) stock plus the site's own result counter."""
+def _site_model(model: str | None) -> str | None:
+    """The site's model filter value for `model` ("eqb" -> "EQB", "C" -> "C-Klasse")."""
+    if not model:
+        return None
+    n = parse.norm(model)
+    for v in SITE_MODELS:
+        nv = parse.norm(v)
+        if n == nv or (nv.endswith("klasse") and n in (nv[: -len("klasse")], nv)):
+            return v
+    return None
+
+
+async def _catalogue(
+    fuel_code: str | None, site_model: str | None = None
+) -> tuple[list[dict[str, Any]], int | None]:
+    """All cards of the (fuel/model-filtered) stock plus the site's own result counter."""
     params = dict(BASE_PARAMS, perpage="3000")
     if fuel_code:
         params["brandstof"] = fuel_code
+    if site_model:
+        params["model"] = site_model
     page = await fetcher.get_text(LIST_PATH, params)
     return parse.parse_list(page), parse.total_results(page)
 
@@ -120,8 +142,9 @@ async def search_cars(
     """Search Mercedes-Benz Certified Belgium used cars.
 
     Args:
-        model: model family or text, e.g. "EQB", "EQA", "GLC", "C-Klasse"; matched
-            case-insensitively against the model and the version title.
+        model: model family, e.g. "EQB", "EQA", "GLC", "C-Klasse" (or "C"), filtered by
+            the site itself; any other text is matched case-insensitively against the
+            model and version title (e.g. "250+", "AMG Line").
         fuel: "elektrisch", "benzine", "diesel", "hybride benzine" or "hybride diesel".
         price_min: minimum price in EUR (incl. VAT).
         price_max: maximum price in EUR (incl. VAT).
@@ -142,9 +165,11 @@ async def search_cars(
             raise ValueError(f"unknown Belgian postcode {postcode!r}")
     limit = max(1, min(int(limit), 500))
 
-    cars, site_total = await _catalogue(code)
+    site_model = _site_model(model)
+    cars, site_total = await _catalogue(code, site_model)
     dealers = await _dealers()
-    model_n = parse.norm(model) if model else None
+    # a known model is filtered by the site itself; free text is matched locally
+    model_n = parse.norm(model) if model and not site_model else None
 
     candidates = []
     for c in cars:
