@@ -172,6 +172,32 @@ def match_dealer(label: str | None, dealers: list[dict[str, Any]]) -> dict[str, 
     return best if best_score >= 2 else None
 
 
+def dealer_from_detail(info: dict[str, Any], dealers: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Resolve the dealer box of a detail page ({name, address, postcode, city, phone})
+    to a dealer record: same postcode first, name words as tie-breaker. When no record
+    has that postcode, return a record built from the detail page itself."""
+    pc = (info or {}).get("postcode")
+    if not pc:
+        return None
+    same = [d for d in dealers if d["postcode"] == pc]
+    if len(same) == 1:
+        return same[0]
+    if same:
+        words = {norm(w) for w in re.split(r"[\s\-()]+", info.get("name") or "") if len(norm(w)) >= 3}
+        return max(same, key=lambda d: sum(1 for w in words if w in norm(d["name"])))
+    street = (info.get("address") or "").split(" - ")[0].strip()
+    return {
+        "import_id": None,
+        "vafcode": None,
+        "name": info.get("name") or "",
+        "street": street,
+        "postcode": pc,
+        "city": info.get("city") or "",
+        "phone": info.get("phone"),
+        "website": None,
+    }
+
+
 # ---------------------------------------------------------------- detail page
 
 FLAG_PATTERNS = {
