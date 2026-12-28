@@ -39,8 +39,9 @@ Any other MCP client: run `uv run --directory /path/to/mercedes-certified-mcp me
 
 ## How it works
 
-- **Stock**: `/cgi/voertuigen.cgi?site=mbcc&perpage=3000[&brandstof=E]` returns the whole
-  (filtered) stock on one page; cards are parsed. All other filters are applied locally.
+- **Stock**: `/cgi/voertuigen.cgi?site=mbcc&perpage=3000[&brandstof=E][&model=EQB]` returns
+  the whole (filtered) stock on one page; cards are parsed. Price, year, km, free-text model
+  and distance are filtered locally.
 - **Details**: `/mercedes-benz/<any>/<any>/occ<ID>` (the slug is ignored by the site); specs,
   options, prices and dealer box are parsed, plus the schema.org `Car` JSON-LD.
 - **Dealers**: the JSON file the site's own dealer locator uses
@@ -75,7 +76,11 @@ Any other MCP client: run `uv run --directory /path/to/mercedes-certified-mcp me
   `availability` and any "gereserveerd/verkocht" text; in practice reserved/sold cars simply
   disappear (`get_car` then reports "not found"). The "Reserveer nu" button is a third-party
   widget for *online reservation* and is not interpreted.
-- The full, unfiltered catalogue page is ~11 MB; searching without `fuel` takes a few seconds.
+- A known model (`EQB`, `GLC`, `C-Klasse`/`C`, …) and the fuel are filtered by the site
+  itself, so only that part of the stock is downloaded. Free-text `model` values and a
+  search without fuel or known model still fetch the whole catalogue (~11 MB, a few
+  seconds). A model the site adds later is matched as free text until it is added to
+  `SITE_MODELS`.
 - `www.mercedes-benz.be` used-car search (403 for non-browser clients) is out of scope.
 
 ## Development
