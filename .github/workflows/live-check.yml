@@ -1,0 +1,25 @@
+name: live-check
+
+# Weekly run against the real site: fails (and GitHub notifies the owner) when the
+# site's HTML changes under the parsers. Few requests, throttled like normal use.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run python scripts/live_check.py
