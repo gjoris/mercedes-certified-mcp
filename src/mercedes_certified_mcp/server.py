@@ -23,9 +23,13 @@ FUEL_CODES = {
     "hd": "HD", "hybride diesel": "HD",
 }
 
+MAX_FALLBACK_LABELS = 10  # detail-page lookups per search for unknown dealer labels
+
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
 
 fetcher = Fetcher()
+# card label -> dealer record resolved via a detail page (None = could not resolve)
+_label_cache: dict[str, dict[str, Any] | None] = {}
 server = MCPServer(
     name="mercedes-certified",
     instructions=(
@@ -46,6 +50,41 @@ async def _dealers() -> list[dict[str, Any]]:
         d["lat"], d["lon"] = (loc[1], loc[2]) if loc else (None, None)
         d["coords_source"] = "postcode centroid (GeoNames)" if loc else None
     return dealers
+
+
+def _with_coords(d: dict[str, Any]) -> dict[str, Any]:
+    if "lat" not in d:
+        loc = geo.lookup(d["postcode"]) if d.get("postcode") else None
+        d["lat"], d["lon"] = (loc[1], loc[2]) if loc else (None, None)
+        d["coords_source"] = "postcode centroid (GeoNames)" if loc else None
+    return d
+
+
+async def _resolve_labels(cars: list[dict[str, Any]], dealers: list[dict[str, Any]]) -> dict[str, Any]:
+    """Map every card label to a dealer: name matching first, then (for labels that do
+    not match) the dealer box of one of that label's detail pages."""
+    resolved: dict[str, Any] = {}
+    pending: dict[str, str] = {}
+    for c in cars:
+        label = c.get("dealer_label")
+        if not label or label in resolved or label in pending:
+            continue
+        d = parse.match_dealer(label, dealers)
+        if d:
+            resolved[label] = d
+        elif label in _label_cache:
+            resolved[label] = _label_cache[label]
+        else:
+            pending[label] = c["id"]
+    for label, car_id in list(pending.items())[:MAX_FALLBACK_LABELS]:
+        try:
+            page = await fetcher.get_text(f"/mercedes-benz/x/x/occ{car_id}", {"language": "nl-BE", "conpag": "p000533"})
+            d = parse.dealer_from_detail(parse.parse_detail(page, car_id).get("dealer") or {}, dealers)
+        except FetchError:
+            d = None
+        _label_cache[label] = _with_coords(d) if d else None
+        resolved[label] = _label_cache[label]
+    return resolved
 
 
 async def _catalogue(fuel_code: str | None) -> list[dict[str, Any]]:
@@ -106,8 +145,7 @@ async def search_cars(
     dealers = await _dealers()
     model_n = parse.norm(model) if model else None
 
-    out = []
-    unmatched = 0
+    candidates = []
     for c in cars:
         if model_n and model_n not in parse.norm(f"{c.get('model')} {c.get('title')}"):
             continue
@@ -120,7 +158,13 @@ async def search_cars(
             continue
         if km_max is not None and (c.get("km") is None or c["km"] > km_max):
             continue
-        d = parse.match_dealer(c.get("dealer_label"), dealers)
+        candidates.append(c)
+
+    labels = await _resolve_labels(candidates, dealers)
+    out = []
+    unmatched = 0
+    for c in candidates:
+        d = labels.get(c.get("dealer_label"))
         c = dict(c)
         if d:
             c["dealer"] = {k: d[k] for k in ("name", "street", "postcode", "city", "phone", "import_id")}
