@@ -67,8 +67,10 @@ Any other MCP client: run `uv run --directory /path/to/mercedes-certified-mcp me
   `dealer: null`, counted in `unmatched_dealer_labels` and excluded from radius searches.
 - **Distances** are postcode centroids, straight line — not driving distance; a dealer near a
   postcode border may be a few km off.
-- **Equipment flags** are keyword matches on option text (`Warmtepomp`, `Trekhaak`,
-  `360° camera`). Some cars list very few options; `false` means "not listed", not "absent".
+- **Equipment flags** use Mercedes option codes first (`583` heat pump, `550` tow hitch,
+  `501`/`P47` 360° camera; verified across models on 2026-12-28) and option text as fallback;
+  `<flag>_source` says which. Some cars list very few options; `false` means "not listed",
+  not "absent".
 - **Reserved**: the site shows no reserved label. `reserved` is derived from the JSON-LD
   `availability` and any "gereserveerd/verkocht" text; in practice reserved/sold cars simply
   disappear (`get_car` then reports "not found"). The "Reserveer nu" button is a third-party
