@@ -209,12 +209,31 @@ FLAG_PATTERNS = {
 OPTION_CODE_RE = re.compile(r"^\(([A-Z0-9]{2,4})\)\s*")
 
 
+# Mercedes-Benz option codes, verified on certified.cars.mercedes-benz.be (2026-12-28)
+# across EQA/EQB/EQE/EQS/CLA/GLC and NL/EN option texts.
+FLAG_CODES = {
+    "heat_pump": {"583"},  # Warmtepomp / Heat pump
+    "tow_hitch": {"550"},  # Trekhaak met ESP-aanhangwagenstabilisatie
+    "camera_360": {"501", "P47"},  # 360° camera / Parkeerpakket met 360° camera
+}
+
+
 def option_flags(options: list[str]) -> dict[str, Any]:
+    """Flags per feature: option code first, option text as fallback.
+
+    `<flag>_source` is "code", "text" or None; `<flag>_evidence` lists the option lines."""
     flags: dict[str, Any] = {}
     for key, pat in FLAG_PATTERNS.items():
-        hits = [o for o in options if pat.search(OPTION_CODE_RE.sub("", o))]
-        flags[key] = bool(hits)
-        flags[key + "_evidence"] = hits
+        by_code, by_text = [], []
+        for o in options:
+            m = OPTION_CODE_RE.match(o)
+            if m and m.group(1) in FLAG_CODES[key]:
+                by_code.append(o)
+            elif pat.search(OPTION_CODE_RE.sub("", o)):
+                by_text.append(o)
+        flags[key] = bool(by_code or by_text)
+        flags[key + "_source"] = "code" if by_code else ("text" if by_text else None)
+        flags[key + "_evidence"] = by_code + by_text
     return flags
 
 

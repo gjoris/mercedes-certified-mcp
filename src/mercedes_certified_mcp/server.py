@@ -202,7 +202,8 @@ async def search_cars(
 @server.tool(annotations=READ_ONLY)
 async def get_car(car: str) -> dict[str, Any]:
     """Details of one car: specs, full option list, flags for heat pump, tow hitch and
-    360° camera (with the option lines that triggered them), warranty programme,
+    360° camera (by Mercedes option code, text as fallback, with the option lines that
+    triggered them), warranty programme,
     Car-Pass link, dealer and a best-effort reserved flag.
 
     Args:
