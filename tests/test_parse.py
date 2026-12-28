@@ -79,3 +79,14 @@ def test_geo():
     km = geo.haversine_km(berlaar[1], berlaar[2], sn[1], sn[2])
     assert 30 < km < 40
     assert geo.lookup("0000") is None
+
+
+def test_dealer_from_detail():
+    ds = dealers()
+    d = parse.dealer_from_detail({"name": "Hedin Automotive Sint-Niklaas", "postcode": "9100"}, ds)
+    assert d["name"] == "Hedin Automotive Sint-Niklaas"
+    new = parse.dealer_from_detail(
+        {"name": "Nieuw", "address": "Straat 1 - 2590 Berlaar", "postcode": "2590", "city": "Berlaar"}, ds
+    )
+    assert new["import_id"] is None and new["street"] == "Straat 1" and new["city"] == "Berlaar"
+    assert parse.dealer_from_detail({}, ds) is None
