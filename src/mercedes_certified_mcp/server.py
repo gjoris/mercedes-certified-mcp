@@ -87,12 +87,13 @@ async def _resolve_labels(cars: list[dict[str, Any]], dealers: list[dict[str, An
     return resolved
 
 
-async def _catalogue(fuel_code: str | None) -> list[dict[str, Any]]:
+async def _catalogue(fuel_code: str | None) -> tuple[list[dict[str, Any]], int | None]:
+    """All cards of the (fuel-filtered) stock plus the site's own result counter."""
     params = dict(BASE_PARAMS, perpage="3000")
     if fuel_code:
         params["brandstof"] = fuel_code
     page = await fetcher.get_text(LIST_PATH, params)
-    return parse.parse_list(page)
+    return parse.parse_list(page), parse.total_results(page)
 
 
 def _fuel_code(fuel: str | None) -> str | None:
@@ -141,7 +142,7 @@ async def search_cars(
             raise ValueError(f"unknown Belgian postcode {postcode!r}")
     limit = max(1, min(int(limit), 500))
 
-    cars = await _catalogue(code)
+    cars, site_total = await _catalogue(code)
     dealers = await _dealers()
     model_n = parse.norm(model) if model else None
 
@@ -190,6 +191,9 @@ async def search_cars(
         "returned": min(len(out), limit),
         "cars": out[:limit],
         "source": "https://certified.cars.mercedes-benz.be",
+        # stock before local filters: the site's counter vs cards we could parse
+        "site_total": site_total,
+        "parsed_total": len(cars),
     }
     if origin:
         result["origin"] = {"postcode": postcode, "place": origin[0], "lat": origin[1], "lon": origin[2]}

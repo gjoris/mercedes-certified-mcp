@@ -61,3 +61,9 @@ def test_unresolvable_label_is_reported(fake_site, monkeypatch):
     res = asyncio.run(server.search_cars(postcode="2590"))
     assert res["unmatched_dealer_labels"] == 1
     assert res["cars"][0]["dealer"] is None
+
+
+def test_search_reports_site_and_parsed_totals(fake_site):
+    res = asyncio.run(server.search_cars(fuel="elektrisch"))
+    assert res["site_total"] == 1
+    assert res["parsed_total"] == 1
