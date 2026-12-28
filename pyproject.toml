@@ -1,6 +1,6 @@
 [project]
 name = "mercedes-certified-mcp"
-version = "0.1.0"
+version = "1.0.0"
 description = "Read-only MCP server for the Mercedes-Benz Certified Belgium used-car stock"
 readme = "README.md"
 requires-python = ">=3.12"
