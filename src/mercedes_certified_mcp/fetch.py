@@ -23,12 +23,15 @@ MAX_BYTES = 40 * 1024 * 1024  # full catalogue page is ~11 MB
 
 
 class FetchError(RuntimeError):
-    pass
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class Fetcher:
-    def __init__(self, base_url: str = BASE_URL) -> None:
+    def __init__(self, base_url: str = BASE_URL, transport: httpx.AsyncBaseTransport | None = None) -> None:
         self.base_url = base_url
+        self._transport = transport
         self._client: httpx.AsyncClient | None = None
         self._lock = asyncio.Lock()
         self._last = 0.0
@@ -44,6 +47,7 @@ class Fetcher:
                 },
                 timeout=httpx.Timeout(60.0, connect=15.0),
                 follow_redirects=True,
+                transport=self._transport,
             )
         return self._client
 
@@ -65,11 +69,11 @@ class Fetcher:
             finally:
                 self._last = time.monotonic()
             if resp.status_code == 404:
-                raise FetchError(f"not found: {key}")
+                raise FetchError(f"not found: {key}", 404)
             if resp.status_code != 200:
-                raise FetchError(f"HTTP {resp.status_code} for {key}")
+                raise FetchError(f"HTTP {resp.status_code} for {key}", resp.status_code)
             if len(resp.content) > MAX_BYTES:
-                raise FetchError(f"response too large for {key}")
+                raise FetchError(f"response too large for {key}", resp.status_code)
             text = resp.text
             self._cache[key] = (time.monotonic(), text)
             return text
