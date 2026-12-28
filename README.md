@@ -27,6 +27,13 @@ uv sync
 claude mcp add --scope user mercedes-certified -- uv run --directory "$PWD" --quiet mercedes-certified-mcp
 ```
 
+Or install a release as a tool, without cloning:
+
+```bash
+uv tool install git+https://github.com/gjoris/mercedes-certified-mcp@v1.0.0
+claude mcp add --scope user mercedes-certified -- mercedes-certified-mcp
+```
+
 Any other MCP client: run `uv run --directory /path/to/mercedes-certified-mcp mercedes-certified-mcp` as a stdio server.
 
 ## Example
@@ -96,6 +103,11 @@ It checks invariants rather than fixed data (cars found, parsed cards match the 
 own counter, every car has a dealer, a detail page has price/options/dealer), so a failed
 run means the site changed. GitHub disables scheduled workflows after 60 days without
 repository activity; re-enable it in the Actions tab if that happens.
+
+## Contributing and releases
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the test-first workflow, commit style and the
+release process (tag `vX.Y.Z` → GitHub release with wheel and sdist).
 
 ## Licence and data
 
