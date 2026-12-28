@@ -1,5 +1,12 @@
 # mercedes-certified-mcp
 
+[![ci](https://img.shields.io/github/actions/workflow/status/gjoris/mercedes-certified-mcp/ci.yml?branch=main&label=ci)](https://github.com/gjoris/mercedes-certified-mcp/actions/workflows/ci.yml?query=branch%3Amain)
+[![live check](https://img.shields.io/github/actions/workflow/status/gjoris/mercedes-certified-mcp/live-check.yml?branch=main&label=live%20check)](https://github.com/gjoris/mercedes-certified-mcp/actions/workflows/live-check.yml)
+[![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/gjoris/mercedes-certified-mcp/actions/workflows/ci.yml?query=branch%3Amain)
+[![release](https://img.shields.io/github/v/release/gjoris/mercedes-certified-mcp)](https://github.com/gjoris/mercedes-certified-mcp/releases/latest)
+[![python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fgjoris%2Fmercedes-certified-mcp%2Fmain%2Fpyproject.toml)](https://github.com/gjoris/mercedes-certified-mcp/blob/main/pyproject.toml)
+[![license](https://img.shields.io/github/license/gjoris/mercedes-certified-mcp)](https://github.com/gjoris/mercedes-certified-mcp/blob/main/LICENSE)
+
 A read-only [MCP](https://modelcontextprotocol.io) server (stdio) for the used-car stock of
 **Mercedes-Benz Certified Belgium** — <https://certified.cars.mercedes-benz.be>, the official
 Mercedes-Benz approved-used programme (formerly "Nearly New Car").
